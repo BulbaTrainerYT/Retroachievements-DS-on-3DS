@@ -35,9 +35,11 @@ The work is split into four deliberately separate modules:
 | Module | Responsibility | Status |
 | --- | --- | --- |
 | `ra_reader` | Read the game's RAM every frame: a watchlist with pointer chains, re-resolved each frame. Knows nothing about RetroAchievements. | working on hardware |
-| `ra_overlay` | Draw a notification over the running game. Knows nothing about RetroAchievements either. | working, needs a real font |
-| `ra_client` | Wrap `rcheevos`' `rc_client`; evaluate conditions, fire unlocks. | not started |
-| `ra_net` | HTTP(S) transport to the RA servers. | not started |
+| `ra_overlay` | Draw a notification over the running game. Knows nothing about RetroAchievements either. | working (opt-in per game; unreliable on some titles) |
+| `ra_client` | rcheevos runtime evaluating the set every frame, firing unlocks, and queuing them. | working |
+| `ra_net` | HTTP transport to the RA servers (login, set fetch, unlock submission). | working (softcore; hardcore pending server recognition) |
+
+Softcore works end-to-end today. Local hardcore enforcement is complete (RAM editor locked, cheats force softcore, mode recorded with every unlock). Server-side hardcore requires RetroAchievements to recognise the client User-Agent — see `docs/ra-registration-request.md`. The example config now defaults to `hardcore=1`.
 
 Current state, what to do next, how to observe the reader on hardware, and the open
 design questions are all in **[docs/retroachievements.md](docs/retroachievements.md)** —
@@ -122,7 +124,7 @@ copyright notices in the source files are kept intact, as the licence requires.
 This fork is built on [nds-bootstrap](https://github.com/DS-Homebrew/nds-bootstrap)
 by the DS-Homebrew project and its contributors; see the upstream repository for
 its authorship and credits. It also uses devkitARM and libnds from
-[devkitPro](https://devkitpro.org), and intends to use
+[devkitPro](https://devkitpro.org), and uses
 [rcheevos](https://github.com/RetroAchievements/rcheevos) (also GPL) for
 achievement evaluation.
 
