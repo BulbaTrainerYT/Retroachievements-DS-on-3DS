@@ -22,7 +22,8 @@ If you want plain nds-bootstrap, use [the upstream project](https://github.com/D
 **Steps**
 
 1. **Download the release binary**  
-   Go to the [Releases](https://github.com/BulbaTrainerYT/Retroachievements-DS-on-3DS/releases) page and download `nds-bootstrap-release.nds` from the **v0.1.0** release.
+   Go to the [Releases](https://github.com/BulbaTrainerYT/Retroachievements-DS-on-3DS/releases) page and download `nds-bootstrap-release.nds` from the current release (tagged `beta`; this is the v0.1.0 build).  
+   Verify the file: **2,009,600 bytes**, MD5 `756504ba14330509122e22db87dd7f03`.
 
 2. **Back up and replace the bootstrap**  
    - On your SD card, locate `sd:/_nds/nds-bootstrap.nds` (this is where TWiLight Menu++ keeps it).  
@@ -30,14 +31,14 @@ If you want plain nds-bootstrap, use [the upstream project](https://github.com/D
    - Replace it with the downloaded `nds-bootstrap-release.nds` (rename the new file to `nds-bootstrap.nds` if needed).
 
 3. **Create the configuration file**  
-   - Download or copy `tools/ra.example.cfg` from this repository.  
+   - Download or copy [`tools/ra.example.cfg`](tools/ra.example.cfg) from this repository.  
    - Place it on your SD card at `sd:/_nds/nds-bootstrap/ra.cfg`.  
-   - Open `ra.cfg` in a text editor and fill in:  
+   - Open `ra.cfg` in a text editor and fill in at minimum:  
      ```
      username=YourRAUsername
      password=YourRAPassword
      ```
-   - Leave the other options at their defaults for the first run (`hardcore=0`, `overlay=1`, etc.).
+   - Leave the other options at their defaults for the first run (`hardcore=0`, `overlay=1`, `sync=1`, `submit=1`, etc.).
 
 4. **Launch a game**  
    Boot TWiLight Menu++ and start any DS game as usual.  
@@ -47,7 +48,23 @@ If you want plain nds-bootstrap, use [the upstream project](https://github.com/D
 - Your RetroAchievements password is stored in plain text in `ra.cfg` and sent over plain HTTP on every boot. The console has no TLS, so this is required for the feature to work. Do **not** use this on a shared card.
 - Softcore works end-to-end today. Hardcore is enforced locally (RAM editor locked, cheats force softcore, mode recorded with unlocks) but the RetroAchievements server does not yet accept hardcore unlocks from this client — see `docs/ra-registration-request.md`.
 - Overlay popups are opt-in per game via the `overlay_games=` line in `ra.cfg` (comma-separated GameIDs). They are unreliable or disabled on some titles (e.g. Ketsui). Unlocks still work even if the popup does not appear.
-- See the comments inside `tools/ra.example.cfg` for every option.
+- See the comments inside [`tools/ra.example.cfg`](tools/ra.example.cfg) for every option.
+
+### What to expect in v0.1.0
+- Achievement set is fetched at boot and evaluated every frame inside the game.
+- Unlocks are submitted to the server (or queued to `sd:/ra_unlocks.txt` if offline and submitted on a later boot).
+- An in-game **Achievements…** menu shows your progress, earned achievements, and anything still waiting to sync.
+- Softcore only for now (hardcore is implemented on the client but not accepted by the server).
+- Overlay notifications work on some games (stable on Contra 4 and Chrono Trigger; unreliable on others).
+
+Full details are in [RELEASE-v0.1.0.md](RELEASE-v0.1.0.md).
+
+### Troubleshooting
+- **Boot hangs or takes a long time**: No compatible access point in range. The DSi WiFi stack needs an 802.11b-capable AP (WPA2 is fine). It will eventually time out and continue without syncing.
+- **No login / set download**: Check that `ra.cfg` is exactly at `sd:/_nds/nds-bootstrap/ra.cfg` and that username/password are filled in correctly (no extra spaces).
+- **Unlocks not appearing on the site**: They are softcore. Hardcore is not accepted yet. Also confirm the next boot successfully submitted any queued unlocks.
+- **Corrupted or missing overlay**: Expected on some games. Unlocks still function; check the in-game Achievements menu.
+- **Game freezes on Ketsui stage transition**: Known issue. Setting `queue=3` in `ra.cfg` avoids it at the cost of not saving unlocks for that session.
 
 ## What the fork adds
 
