@@ -12,21 +12,42 @@ This is *not* the upstream project. It tracks `DS-Homebrew/nds-bootstrap` and ad
 
 If you want plain nds-bootstrap, use [the upstream project](https://github.com/DS-Homebrew/nds-bootstrap) instead — it is maintained, this fork is experimental.
 
-## Installation
+## Installation (v0.1.0)
 
-1. Download the latest release (`nds-bootstrap-release.nds`) from the [Releases](https://github.com/BulbaTrainerYT/Retroachievements-DS-on-3DS/releases) page.
-2. Back up your existing `sd:/_nds/nds-bootstrap.nds` (TWiLight Menu++ location), then replace it with the downloaded file.
-3. Copy `tools/ra.example.cfg` from this repository to `sd:/_nds/nds-bootstrap/ra.cfg`.
-4. Edit `ra.cfg` and fill in your RetroAchievements `username=` and `password=`.
-5. Launch any DS game the normal way through TWiLight Menu++. The boot screen will show login, set download, and sync (roughly 10 seconds with a compatible access point in range).
+**Requirements**
+- A 3DS (or 2DS / New 3DS) with CFW and [TWiLight Menu++](https://github.com/DS-Homebrew/TWiLightMenu) installed.
+- A retail DS ROM on the SD card.
+- An 802.11b/g WiFi access point the DSi WiFi stack can join (WPA2 works). The radio is only used at boot, then shut down before the game starts.
 
-Your password is stored in plain text and sent over HTTP on every boot. This is required because the console has no TLS. Do not use this on a shared card.
+**Steps**
 
-### Configuration notes
-- Softcore works end-to-end today.
-- Local hardcore enforcement is already implemented (RAM editor locked for the session, cheats force softcore, mode recorded with every unlock). The server does not yet accept hardcore unlocks from this client — see `docs/ra-registration-request.md`.
-- Overlay popups are opt-in per game via `overlay_games=` (GameIDs). They are unreliable or disabled on some titles (e.g. Ketsui).
-- See `tools/ra.example.cfg` for all options and comments.
+1. **Download the release binary**  
+   Go to the [Releases](https://github.com/BulbaTrainerYT/Retroachievements-DS-on-3DS/releases) page and download `nds-bootstrap-release.nds` from the **v0.1.0** release.
+
+2. **Back up and replace the bootstrap**  
+   - On your SD card, locate `sd:/_nds/nds-bootstrap.nds` (this is where TWiLight Menu++ keeps it).  
+   - Copy it somewhere safe as a backup.  
+   - Replace it with the downloaded `nds-bootstrap-release.nds` (rename the new file to `nds-bootstrap.nds` if needed).
+
+3. **Create the configuration file**  
+   - Download or copy `tools/ra.example.cfg` from this repository.  
+   - Place it on your SD card at `sd:/_nds/nds-bootstrap/ra.cfg`.  
+   - Open `ra.cfg` in a text editor and fill in:  
+     ```
+     username=YourRAUsername
+     password=YourRAPassword
+     ```
+   - Leave the other options at their defaults for the first run (`hardcore=0`, `overlay=1`, etc.).
+
+4. **Launch a game**  
+   Boot TWiLight Menu++ and start any DS game as usual.  
+   The boot screen will show the RetroAchievements login, set download, and sync. This normally takes about 10 seconds when an access point is in range.
+
+**Important notes**
+- Your RetroAchievements password is stored in plain text in `ra.cfg` and sent over plain HTTP on every boot. The console has no TLS, so this is required for the feature to work. Do **not** use this on a shared card.
+- Softcore works end-to-end today. Hardcore is enforced locally (RAM editor locked, cheats force softcore, mode recorded with unlocks) but the RetroAchievements server does not yet accept hardcore unlocks from this client — see `docs/ra-registration-request.md`.
+- Overlay popups are opt-in per game via the `overlay_games=` line in `ra.cfg` (comma-separated GameIDs). They are unreliable or disabled on some titles (e.g. Ketsui). Unlocks still work even if the popup does not appear.
+- See the comments inside `tools/ra.example.cfg` for every option.
 
 ## What the fork adds
 
