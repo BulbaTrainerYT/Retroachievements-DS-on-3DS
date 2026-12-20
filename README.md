@@ -22,7 +22,7 @@ If you want plain nds-bootstrap, use [the upstream project](https://github.com/D
 **Steps**
 
 1. **Download the release binary**  
-   Go to the [Releases](https://github.com/BulbaTrainerYT/Retroachievements-DS-on-3DS/releases) page and download `nds-bootstrap-release.nds` from the current release (tagged `beta`; this is the v0.1.0 build).  
+   Go to the [Releases](https://github.com/BulbaTrainerYT/Retroachievements-DS-on-3DS/releases) page and download `nds-bootstrap-release.nds` from the **v0.1.0** release.  
    Verify the file: **2,009,600 bytes**, MD5 `756504ba14330509122e22db87dd7f03`.
 
 2. **Back up and replace the bootstrap**  
